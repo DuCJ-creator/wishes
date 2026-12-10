@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GSAT Blessings for 2027TCLIPa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f3ecda; --pine:#0b2545; --jade:#7b7459; --mist:#e7dcc0; --gold:#9a7b2f; --seal:#7a1f2b; --wine:#7a1f2b; --ink:#1c2233;
+  --serif:'Cormorant Garamond',Georgia,serif; --sans:'Jost',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{--paper:#0a1f3d;--pine:#f3ecda;--mist:#12305a;--ink:#e8e0cc;--jade:#a3b2c9;--gold:#c9a95c;--seal:#c9a95c;--wine:#e39aa5}}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);
+  background-image:radial-gradient(60rem 40rem at 85% -10%,var(--mist),transparent 70%),radial-gradient(40rem 30rem at -10% 110%,var(--mist),transparent 70%);
+  padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+body::before{content:"";position:fixed;inset:12px;border:3px double var(--gold);opacity:.45;pointer-events:none}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .2 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+@media (prefers-color-scheme:dark){body::after{display:none}}
+.app{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:28px 24px 48px;min-height:100%;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font-family:var(--serif);font-size:1.35rem;color:var(--pine);letter-spacing:.04em;display:flex;align-items:center;gap:12px}
+.brand i{width:30px;height:30px;background:var(--seal);color:#fff;font:600 1rem var(--serif);display:grid;place-items:center;border-radius:50%;font-style:normal}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* Draw */
+.stage{flex:1;display:grid;align-content:center;justify-items:center;text-align:center;padding:40px 0 24px;min-height:62vh}
+.idle{font-family:var(--serif);font-size:clamp(2.4rem,7vw,5rem);color:var(--pine);line-height:1.1;font-weight:400}
+.idle small{display:block;font:300 1rem var(--sans);letter-spacing:.3em;color:var(--jade);margin-top:20px}
+.name{font-family:var(--serif);font-weight:600;font-size:clamp(3rem,10vw,7.5rem);line-height:1;color:var(--pine);animation:settle 1.1s cubic-bezier(.2,.7,.2,1) both}
+@keyframes settle{from{letter-spacing:.4em;opacity:0;filter:blur(8px)}to{letter-spacing:.01em;opacity:1;filter:none}}
+.rule{width:min(320px,60%);height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:30px auto}
+.quote{font-size:clamp(1.3rem,3.2vw,2.15rem);max-width:30ch;width:100%}
+.blessing{font-family:var(--serif);font-style:italic;font-weight:500;font-size:1em;line-height:1.5;text-align:center;color:var(--ink);text-wrap:balance}
+.blessing span{opacity:0;animation:word .6s ease forwards}
+@keyframes word{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.sig{text-align:right;margin-top:22px;font:400 italic 1.05rem var(--serif);letter-spacing:.04em;color:var(--wine);opacity:0;animation:word .8s 1.5s ease forwards}
+.seal{margin-top:26px;width:44px;height:44px;background:var(--seal);color:#fff;border-radius:50%;display:grid;place-items:center;font:600 1.2rem var(--serif);transform:none;animation:stamp .5s 1.6s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes stamp{from{opacity:0;transform:scale(1.8)}to{opacity:1;transform:none}}
+.controls{display:flex;flex-direction:column;align-items:center;gap:18px}
+.btn{font:500 1rem var(--sans);letter-spacing:.14em;border:1px solid var(--pine);background:var(--pine);color:var(--paper);padding:15px 38px;border-radius:999px;cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:none;color:var(--pine)}
+.btn:disabled{opacity:.4;cursor:default;transform:none}
+.dots{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:560px}
+.dots b{width:9px;height:9px;border-radius:50%;border:1px solid var(--jade)}
+.dots b.on{background:var(--gold);border-color:var(--gold)}
+.dots b.cur{background:var(--seal);border-color:var(--seal);transform:scale(1.35)}
+.count{font:300 .85rem var(--sans);color:var(--jade);letter-spacing:.12em}
+.hint{font:300 .8rem var(--sans);color:var(--jade)}
+
+
+header{justify-content:flex-start}
+.stage{cursor:pointer;position:relative;width:100%;background:none;border:0;font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+.stage:focus-visible{outline:2px solid var(--gold);outline-offset:-6px}
+.halo{position:absolute;left:50%;top:38%;width:30px;height:30px;margin:-15px;border:1px solid var(--gold);border-radius:50%;opacity:0;pointer-events:none;animation:halo 1.4s .1s cubic-bezier(.2,.7,.2,1) both}
+.halo.b{animation-delay:.3s;border-color:var(--wine)}
+@keyframes halo{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(34)}}
+.name{display:inline-block;white-space:nowrap;animation:none}
+.name .c{display:inline-block;animation:rise .7s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(.5em) scale(.8)}to{opacity:1;transform:none}}
+.blessing span{display:inline-block;opacity:0;animation:pop .7s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.92)}to{opacity:1;transform:none}}
+.dots b{transition:transform .3s cubic-bezier(.3,1.8,.5,1),background .3s}
+.idle small{animation:breathe 2.8s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.45}}
+.idle .tap{display:inline-block;margin-top:26px;font:400 .95rem var(--sans);letter-spacing:.1em;color:var(--pine);border-bottom:1px solid var(--gold);padding-bottom:4px}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+@media (prefers-reduced-motion:reduce){#fx,.halo{display:none}}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<div class="app">
+  <header><div class="brand"><i>G</i>GSAT Blessings for 2027TCLIPa</div></header>
+  <button class="stage" id="stage" aria-live="polite"></button>
+  <div class="controls">
+    <div class="dots" id="dots"></div>
+    <div class="count" id="count"></div>
+    <div style="display:flex;gap:12px">
+      <button class="btn" id="next">Draw next</button>
+      <button class="btn ghost" id="reset">Start over</button>
+    </div>
+    <div class="hint">Tap the card, or press Space / Enter</div>
+  </div>
+</div>
+<script>
+const D=[
+["Benjamin Yu","You’ve put in the hard work, Benjamin—now go show the GSAT what you’re made of!"],
+["Jimmy","Stay focused and trust your preparation, Jimmy; you’re going to crush this exam!"],
+["Thomas Wu","Keep a cool head and a sharp mind, Thomas Wu—success on the GSAT is yours for the taking."],
+["Yuki","Believe in yourself as much as we believe in you, Yuki—wishing you the absolute best on the GSAT!"],
+["Eason","All those late nights of studying are about to pay off, Eason. Go ace the GSAT!"],
+["Kean","Step into the exam room with confidence, Kean—you’ve got everything it takes to succeed!"],
+["Cherry","Let your hard work shine through on test day, Cherry—best of luck on the GSAT!"],
+["Cathy","Stay calm, read carefully, and trust your instincts, Cathy—you are ready for the GSAT!"],
+["Sam","You’re more prepared than you think, Sam—go out there and conquer the GSAT!"],
+["Rin","Keep your spirits high and your focus steady, Rin—wishing you a triumphant GSAT!"],
+["William","Your dedication has brought you this far, William—now finish strong and ace the GSAT!"],
+["Claire","Take a deep breath and let your knowledge flow, Claire—you’re going to do amazing on the GSAT!"],
+["Jared","Trust the process and stay confident, Jared—the GSAT doesn’t stand a chance against your preparation!"],
+["Ryder","Ride that wave of hard work straight to success, Ryder—best of luck on the GSAT!"],
+["Ken","Stay sharp, stay steady, and give it your all, Ken—you’ve got the GSAT in the bag!"],
+["Language","You have the words, the focus, and the drive to succeed—go ace the GSAT, Language!"],
+["Jay","Keep your eyes on your goal and trust your training, Jay—wishing you top scores on the GSAT!"],
+["Sunny","Bring your bright energy into the exam room, Sunny—you’re going to shine on the GSAT!"],
+["Phoenix","Rise to the occasion and show your true strength, Phoenix—wishing you huge success on the GSAT!"],
+["Danny","You’ve prepared well for this moment, Danny—stay confident and nail the GSAT!"],
+["Thomas","Keep your momentum going strong, Thomas—wishing you smooth sailing and great results on the GSAT!"],
+["Elim","Every hour you spent studying counts today, Elim—believe in yourself and crush the GSAT!"],
+["Yo-Yo","Keep your rhythm steady and your mind clear, Yo-Yo—you’re ready to ace the GSAT!"],
+["Jessica","You’ve worked so hard to get here, Jessica—walk in with confidence and make yourself proud on the GSAT!"],
+["Adam","Stay calm under pressure and trust your abilities, Adam—success on the GSAT is right around the corner!"],
+["Lucas","Focus on one question at a time, Lucas—you have everything you need to succeed on the GSAT!"],
+["Ben","Keep pushing forward with confidence, Ben—your hard work is going to lead to great GSAT results!"],
+["Hannah","Trust your preparation and let your brilliance show, Hannah—best of luck on the GSAT!"],
+["Roney","Give it your best shot and stay positive, Roney—you’re going to do fantastic on the GSAT!"]
+];
+const $=s=>document.querySelector(s);
+const stage=$('#stage'),dots=$('#dots'),cv=$('#fx'),cx=cv.getContext('2d');
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let i=-1,busy=0,parts=[],raf=0;
+dots.innerHTML=D.map(()=>'<b></b>').join('');
+
+function render(){
+  const n=D.length;
+  [...dots.children].forEach((d,k)=>{d.className=k<i?'on':k===i?'cur':''});
+  $('#count').textContent=i<0?`${n} students`:`${i+1} / ${n}`;
+  $('#next').disabled=i>=n-1;
+  $('#next').textContent=i<0?'Begin drawing':i>=n-1?'All drawn':'Draw next';
+  if(i<0){stage.innerHTML='<div class="idle">Best of luck,<br>every one of you<small>GSAT Blessings for 2027TCLIPa</small><span class="tap">Tap to draw the first name</span></div>';return}
+  const [nm,tx]=D[i];
+  const chars=[...nm].map((ch,k)=>`<span class="c" style="animation-delay:${k*.05}s">${ch===' '?'&nbsp;':ch}</span>`).join('');
+  const t0=.55+nm.length*.05;
+  const words=tx.split(' ').map((w,k)=>`<span style="animation-delay:${t0+k*.06}s">${w}</span>`).join(' ');
+  const end=t0+tx.split(' ').length*.06;
+  stage.innerHTML=`<i class="halo"></i><i class="halo b"></i><div class="name">${chars}</div><div class="rule"></div>
+  <div class="quote"><p class="blessing">${words}</p><div class="sig" style="animation-delay:${end+.1}s">Best Wishes from Tr. Shirley Du</div></div>
+  <div class="seal" style="animation-delay:${end+.5}s">✦</div>`;
+  burst();
+}
+
+/* Confetti: thin gold ribbons, small stars, ivory and wine flecks */
+function size(){const r=devicePixelRatio||1;cv.width=innerWidth*r;cv.height=innerHeight*r;cx.setTransform(r,0,0,r,0,0)}
+addEventListener('resize',size);size();
+function burst(){
+  if(calm)return;
+  const cs=getComputedStyle(document.documentElement);
+  const cols=[cs.getPropertyValue('--gold'),cs.getPropertyValue('--wine'),cs.getPropertyValue('--pine'),'#e6cf8f','#fffaf0'].map(c=>c.trim());
+  const r=stage.getBoundingClientRect(),ox=innerWidth/2,oy=r.top+r.height*.38;
+  for(let k=0;k<110;k++){
+    const a=-Math.PI/2+(Math.random()-.5)*2.4,v=6+Math.random()*9;
+    parts.push({x:ox,y:oy,vx:Math.cos(a)*v,vy:Math.sin(a)*v,w:3+Math.random()*5,h:8+Math.random()*10,rot:Math.random()*6,vr:(Math.random()-.5)*.35,
+      c:cols[k%cols.length],star:Math.random()<.22,life:0,max:110+Math.random()*60,sw:Math.random()*6});
+  }
+  if(!raf)raf=requestAnimationFrame(tick);
+}
+function star(s){cx.beginPath();for(let k=0;k<8;k++){const rr=k%2?s*.35:s;const a=k*Math.PI/4;cx.lineTo(Math.cos(a)*rr,Math.sin(a)*rr)}cx.closePath();cx.fill()}
+function tick(){
+  cx.clearRect(0,0,innerWidth,innerHeight);
+  parts=parts.filter(p=>p.life<p.max);
+  for(const p of parts){
+    p.life++;p.vx*=.985;p.vy=p.vy*.985+.28;p.x+=p.vx+Math.sin((p.life+p.sw)/9)*.6;p.y+=p.vy;p.rot+=p.vr;
+    cx.save();cx.globalAlpha=Math.min(1,(p.max-p.life)/35);cx.fillStyle=p.c;cx.translate(p.x,p.y);cx.rotate(p.rot);
+    if(p.star)star(p.w+2);else{cx.scale(1,Math.cos(p.life/6+p.sw));cx.fillRect(-p.w/2,-p.h/2,p.w,p.h)}
+    cx.restore();
+  }
+  raf=parts.length?requestAnimationFrame(tick):0;
+  if(!raf)cx.clearRect(0,0,innerWidth,innerHeight);
+}
+
+/* Letters scramble briefly, then settle on the name */
+function scramble(){
+  if(calm)return;
+  const els=[...stage.querySelectorAll('.name .c')],fin=els.map(e=>e.textContent),L='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
+  let f=0;const id=setInterval(()=>{
+    f++;els.forEach((e,k)=>{if(fin[k]!=='\u00a0'&&fin[k]!=='-')e.textContent=f>8+k*2?fin[k]:L[Math.random()*52|0]});
+    if(f>8+els.length*2)clearInterval(id);
+  },45);
+}
+function next(){if(i<D.length-1){i++;render();scramble()}}
+$('#next').onclick=next;stage.onclick=next;
+$('#reset').onclick=()=>{i=-1;parts=[];render()};
+addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&document.activeElement.tagName!=='BUTTON'){e.preventDefault();next()}});
+render();
+</script>
+</body>
+</html>
