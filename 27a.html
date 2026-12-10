@@ -68,6 +68,8 @@ header{justify-content:flex-start}
 .idle small{animation:breathe 2.8s ease-in-out infinite}
 @keyframes breathe{50%{opacity:.45}}
 .idle .tap{display:inline-block;margin-top:26px;font:400 .95rem var(--sans);letter-spacing:.1em;color:var(--pine);border-bottom:1px solid var(--gold);padding-bottom:4px}
+.snd{margin-left:auto;font:400 .85rem var(--sans);letter-spacing:.08em;color:var(--pine);background:none;border:1px solid var(--jade);border-radius:999px;padding:7px 16px;cursor:pointer}
+.snd[aria-pressed=false]{opacity:.55}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
 @media (prefers-reduced-motion:reduce){#fx,.halo{display:none}}
 </style>
@@ -75,7 +77,7 @@ header{justify-content:flex-start}
 <body>
 <canvas id="fx"></canvas>
 <div class="app">
-  <header><div class="brand"><i>G</i>GSAT Blessings for 2027TCLIPa</div></header>
+  <header><div class="brand"><i>G</i>GSAT Blessings for 2027TCLIPa</div><button class="snd" id="snd" aria-pressed="true">Sound on</button></header>
   <button class="stage" id="stage" aria-live="polite"></button>
   <div class="controls">
     <div class="dots" id="dots"></div>
@@ -140,7 +142,7 @@ function render(){
   stage.innerHTML=`<i class="halo"></i><i class="halo b"></i><div class="name">${chars}</div><div class="rule"></div>
   <div class="quote"><p class="blessing">${words}</p><div class="sig" style="animation-delay:${end+.1}s">Best Wishes from Tr. Shirley Du</div></div>
   <div class="seal" style="animation-delay:${end+.5}s">✦</div>`;
-  burst();
+  burst();sfx(nm.length,t0,tx.split(' ').length,end);
 }
 
 /* Confetti: thin gold ribbons, small stars, ivory and wine flecks */
@@ -177,13 +179,38 @@ function scramble(){
   if(calm)return;
   const els=[...stage.querySelectorAll('.name .c')],fin=els.map(e=>e.textContent),L='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
   let f=0;const id=setInterval(()=>{
-    f++;els.forEach((e,k)=>{if(fin[k]!=='\u00a0'&&fin[k]!=='-')e.textContent=f>8+k*2?fin[k]:L[Math.random()*52|0]});
+    f++;if(f%2)tickSnd();els.forEach((e,k)=>{if(fin[k]!=='\u00a0'&&fin[k]!=='-')e.textContent=f>8+k*2?fin[k]:L[Math.random()*52|0]});
     if(f>8+els.length*2)clearInterval(id);
   },45);
 }
+
+/* Sound: synthesized with Web Audio, no files needed */
+let ac,on=true,nb;
+const P=[523.25,587.33,659.25,783.99,880,1046.5,1174.66,1318.5];
+function A(){if(!ac){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;ac=new C();
+  nb=ac.createBuffer(1,ac.sampleRate*.25,ac.sampleRate);const d=nb.getChannelData(0);for(let k=0;k<d.length;k++)d[k]=Math.random()*2-1}
+  if(ac.state==='suspended')ac.resume();return ac}
+function bell(f,at,g=.1,dur=1.1){const c=A();if(!c||!on)return;const t=c.currentTime+at;
+  [[1,1],[2.76,.28],[5.4,.1]].forEach(([m,v])=>{const o=c.createOscillator(),a=c.createGain();o.type='sine';o.frequency.value=f*m;
+    a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(g*v,t+.008);a.gain.exponentialRampToValueAtTime(.0001,t+dur/(m>1?m*.6:1));
+    o.connect(a).connect(c.destination);o.start(t);o.stop(t+dur)})}
+function pluck(f,at,g=.035){const c=A();if(!c||!on)return;const t=c.currentTime+at,o=c.createOscillator(),a=c.createGain();
+  o.type='triangle';o.frequency.value=f;a.gain.setValueAtTime(g,t);a.gain.exponentialRampToValueAtTime(.0001,t+.18);o.connect(a).connect(c.destination);o.start(t);o.stop(t+.2)}
+function pop(at=0){const c=A();if(!c||!on)return;const t=c.currentTime+at,s=c.createBufferSource(),f=c.createBiquadFilter(),a=c.createGain();
+  s.buffer=nb;f.type='bandpass';f.frequency.setValueAtTime(2200,t);f.frequency.exponentialRampToValueAtTime(500,t+.2);f.Q.value=.8;
+  a.gain.setValueAtTime(.16,t);a.gain.exponentialRampToValueAtTime(.0001,t+.22);s.connect(f).connect(a).connect(c.destination);s.start(t)}
+function tickSnd(){const c=A();if(!c||!on)return;pluck(1500+Math.random()*900,0,.022)}
+function sfx(len,t0,words,end){
+  const settle=.1+(8+len*2)*.045;
+  [0,.07,.14,.21,.28].forEach((d,k)=>bell(P[k+2],settle+d-.1,.06,1.4)); /* name lands: rising sparkle */
+  pop(settle-.1);
+  for(let k=0;k<words;k+=2)pluck(P[(k*3+2)%8],t0+k*.06,.03); /* blessing words, soft plucks */
+  bell(523.25,end+.5,.09,1.8);bell(783.99,end+.55,.07,1.8);bell(1046.5,end+.6,.06,2); /* seal: warm chord */
+}
+$('#snd').onclick=e=>{e.stopPropagation();on=!on;e.currentTarget.setAttribute('aria-pressed',on);e.currentTarget.textContent=on?'Sound on':'Sound off';if(on){bell(784,0,.08,.8)}};
 function next(){if(i<D.length-1){i++;render();scramble()}}
 $('#next').onclick=next;stage.onclick=next;
-$('#reset').onclick=()=>{i=-1;parts=[];render()};
+$('#reset').onclick=()=>{bell(784,0,.07,.7);bell(523.25,.12,.07,.9);i=-1;parts=[];render()};
 addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&document.activeElement.tagName!=='BUTTON'){e.preventDefault();next()}});
 render();
 </script>
