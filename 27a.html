@@ -55,7 +55,7 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 
 header{justify-content:flex-start}
 .stage{cursor:pointer;position:relative;width:100%;background:none;border:0;font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
-.stage:focus-visible{outline:2px solid var(--gold);outline-offset:-6px}
+.stage:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 .halo{position:absolute;left:50%;top:38%;width:30px;height:30px;margin:-15px;border:1px solid var(--gold);border-radius:50%;opacity:0;pointer-events:none;animation:halo 1.4s .1s cubic-bezier(.2,.7,.2,1) both}
 .halo.b{animation-delay:.3s;border-color:var(--wine)}
 @keyframes halo{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(34)}}
@@ -67,9 +67,29 @@ header{justify-content:flex-start}
 .dots b{transition:transform .3s cubic-bezier(.3,1.8,.5,1),background .3s}
 .idle small{animation:breathe 2.8s ease-in-out infinite}
 @keyframes breathe{50%{opacity:.45}}
+.rest{font-size:clamp(1.6rem,4.5vw,2.6rem)}
 .idle .tap{display:inline-block;margin-top:26px;font:400 .95rem var(--sans);letter-spacing:.1em;color:var(--pine);border-bottom:1px solid var(--gold);padding-bottom:4px}
 .snd{margin-left:auto;font:400 .85rem var(--sans);letter-spacing:.08em;color:var(--pine);background:none;border:1px solid var(--jade);border-radius:999px;padding:7px 16px;cursor:pointer}
 .snd[aria-pressed=false]{opacity:.55}
+.stage{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0;padding:20px 0 4px;flex:1}
+#slot{min-height:350px;display:grid;place-items:center;width:100%}
+.pouch{position:relative;width:170px;height:195px;margin:12px auto 0}
+.pouch svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.pb{z-index:0}.pf{z-index:2;filter:drop-shadow(0 10px 14px rgba(20,5,10,.35))}
+.pouch.bounce svg{animation:bounce .7s cubic-bezier(.3,1.6,.5,1)}
+@keyframes bounce{0%{transform:none}25%{transform:scale(1.08,.9) translateY(6px)}55%{transform:scale(.96,1.07) translateY(-8px)}100%{transform:none}}
+.card{--pine:#0b2545;--ink:#1c2233;--wine:#7a1f2b;--gold:#9a7b2f;position:relative;z-index:1;width:min(560px,92vw);padding:34px 34px 28px;background:linear-gradient(#fffdf5,#f6efdc);color:#1c2233;border:1px solid #9a7b2f;border-radius:3px;box-shadow:0 18px 50px rgba(11,37,69,.28);text-align:center;opacity:0}
+.card::before{content:"";position:absolute;inset:7px;border:1px solid #cdb98a;pointer-events:none}
+.card.in{opacity:1;animation:cardIn .95s cubic-bezier(.2,.85,.25,1) both}
+.card.tuck{opacity:1;animation:cardOut .72s cubic-bezier(.55,0,.85,.45) both}
+@keyframes cardIn{from{transform:translateY(var(--ty)) scale(.22) rotate(-7deg)}60%{transform:translateY(-12px) scale(1.03) rotate(1deg)}to{transform:none}}
+@keyframes cardOut{from{transform:none}25%{transform:translateY(-14px) scale(1.02)}to{transform:translateY(var(--ty)) scale(.2) rotate(8deg)}}
+.card .name{font-size:clamp(2.2rem,9vw,3.6rem);color:#0b2545}
+.card .rule{margin:16px auto}
+.card .quote{font-size:clamp(1.1rem,3vw,1.45rem);max-width:none}
+.card .seal{margin:18px auto 0;width:34px;height:34px;font-size:1rem}
+.card .sig{margin-top:16px;font-size:.98rem}
+.card .halo{top:30%}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
 @media (prefers-reduced-motion:reduce){#fx,.halo{display:none}}
 </style>
@@ -78,7 +98,17 @@ header{justify-content:flex-start}
 <canvas id="fx"></canvas>
 <div class="app">
   <header><div class="brand"><i>G</i>GSAT Blessings for 2027TCLIPa</div><button class="snd" id="snd" aria-pressed="true">Sound on</button></header>
-  <button class="stage" id="stage" aria-live="polite"></button>
+  <div class="stage" id="stage" role="button" tabindex="0" aria-live="polite"><div id="slot"></div><div class="pouch" id="pouch"><svg class="pb" viewBox="0 0 200 230" aria-hidden="true"><ellipse cx="100" cy="62" rx="58" ry="14" fill="#2e0a12"/><path d="M42 62C40 50 70 44 100 44S160 50 158 62" fill="#4a0f1b"/></svg><svg class="pf" viewBox="0 0 200 230" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a02c40"/><stop offset=".55" stop-color="#7a1f2b"/><stop offset="1" stop-color="#521020"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6cf8f"/><stop offset="1" stop-color="#9a7b2f"/></linearGradient></defs>
+<path d="M42 62Q100 90 158 62C176 120 196 160 186 196Q180 226 100 227Q20 226 14 196C4 160 24 120 42 62Z" fill="url(#g1)"/>
+<path d="M60 96C48 130 40 165 44 205M140 96C152 130 160 165 156 205M100 104V220" stroke="#fff" stroke-opacity=".08" stroke-width="2" fill="none"/>
+<path d="M38 68Q100 100 162 68L158 86Q100 118 42 86Z" fill="#5e1220"/>
+<path d="M40 82Q100 114 160 82" stroke="url(#g2)" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+<path d="M100 104Q70 122 66 150M100 104Q130 122 134 150" stroke="url(#g2)" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+<circle cx="100" cy="102" r="6" fill="url(#g2)"/>
+<g fill="url(#g2)"><path d="M60 150h12l-2 26h-8z"/><path d="M128 150h12l-2 26h-8z"/><rect x="58" y="146" width="16" height="6" rx="3"/><rect x="126" y="146" width="16" height="6" rx="3"/></g>
+<circle cx="100" cy="172" r="23" fill="none" stroke="url(#g2)" stroke-width="1.6"/><circle cx="100" cy="172" r="18.5" fill="none" stroke="url(#g2)" stroke-width=".7"/>
+<text x="100" y="179" text-anchor="middle" font-size="22" fill="url(#g2)" font-family="Cormorant Garamond,serif">✦</text>
+<text x="100" y="212" text-anchor="middle" font-size="11" letter-spacing="3" fill="#e6cf8f" font-family="Jost,sans-serif">2027</text></svg></div></div>
   <div class="controls">
     <div class="dots" id="dots"></div>
     <div class="count" id="count"></div>
@@ -86,7 +116,7 @@ header{justify-content:flex-start}
       <button class="btn" id="next">Draw next</button>
       <button class="btn ghost" id="reset">Start over</button>
     </div>
-    <div class="hint">Tap the card, or press Space / Enter</div>
+    <div class="hint">Tap to draw · tap again to tuck the card into the pouch</div>
   </div>
 </div>
 <script>
@@ -127,32 +157,48 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let i=-1,busy=0,parts=[],raf=0;
 dots.innerHTML=D.map(()=>'<b></b>').join('');
 
-function render(){
+let tucked=0,done=0,gen=0;
+const wait=ms=>new Promise(r=>setTimeout(r,ms)),slot=$('#slot'),pouch=$('#pouch'),base=.55;
+function updateUI(){
   const n=D.length;
-  [...dots.children].forEach((d,k)=>{d.className=k<i?'on':k===i?'cur':''});
-  $('#count').textContent=i<0?`${n} students`:`${i+1} / ${n}`;
-  $('#next').disabled=i>=n-1;
-  $('#next').textContent=i<0?'Begin drawing':i>=n-1?'All drawn':'Draw next';
-  if(i<0){stage.innerHTML='<div class="idle">Best of luck,<br>every one of you<small>GSAT Blessings for 2027TCLIPa</small><span class="tap">Tap to draw the first name</span></div>';return}
+  [...dots.children].forEach((d,k)=>{d.className=k<tucked?'on':(!done&&k===(tucked>i?i+1:i))?'cur':''});
+  $('#count').textContent=i<0?`${n} students`:`${tucked} / ${n} tucked in`;
+  $('#next').disabled=!!done;
+  $('#next').textContent=done?'All tucked in':i<0?'Begin drawing':tucked>i?'Draw next card':'Tuck into the pouch';
+}
+function render(){
+  updateUI();
+  if(i<0){slot.innerHTML='<div class="idle">Best of luck,<br>every one of you<small>GSAT Blessings for 2027TCLIPa</small><span class="tap">Tap to draw the first card</span></div>';return}
   const [nm,tx]=D[i];
-  const chars=[...nm].map((ch,k)=>`<span class="c" style="animation-delay:${k*.05}s">${ch===' '?'&nbsp;':ch}</span>`).join('');
-  const t0=.55+nm.length*.05;
+  const chars=[...nm].map((ch,k)=>`<span class="c" style="animation-delay:${base+k*.05}s">${ch===' '?'&nbsp;':ch}</span>`).join('');
+  const t0=base+.55+nm.length*.05,wc=tx.split(' ').length;
   const words=tx.split(' ').map((w,k)=>`<span style="animation-delay:${t0+k*.06}s">${w}</span>`).join(' ');
-  const end=t0+tx.split(' ').length*.06;
-  stage.innerHTML=`<i class="halo"></i><i class="halo b"></i><div class="name">${chars}</div><div class="rule"></div>
+  const end=t0+wc*.06;
+  slot.innerHTML=`<div class="card"><i class="halo" style="animation-delay:${base+.1}s"></i><i class="halo b" style="animation-delay:${base+.3}s"></i><div class="name">${chars}</div><div class="rule"></div>
   <div class="quote"><p class="blessing">${words}</p><div class="sig" style="animation-delay:${end+.1}s">Best Wishes from Tr. Shirley Du</div></div>
-  <div class="seal" style="animation-delay:${end+.5}s">✦</div>`;
-  burst();sfx(nm.length,t0,tx.split(' ').length,end);
+  <div class="seal" style="animation-delay:${end+.5}s">✦</div></div>`;
+  const card=slot.firstChild,cr=card.getBoundingClientRect(),pr=pouch.getBoundingClientRect();
+  card.style.setProperty('--ty',(pr.top+pr.height*.3-(cr.top+cr.height/2))+'px');
+  void card.offsetWidth;card.classList.add('in');
+  const g=gen;
+  swoosh(0);
+  setTimeout(()=>{if(g===gen)scramble()},base*1000);
+  setTimeout(()=>{if(g===gen)burst(card)},(base+.2)*1000);
+  sfx(nm.length,t0,wc,end,base);
+}
+function finale(){
+  slot.innerHTML=`<div class="idle">That’s everyone.<br>Good luck, class of 2027<small>All ${D.length} blessings are tucked in</small></div>`;
+  burst(pouch);setTimeout(()=>burst(pouch),350);[0,.1,.2,.3,.4,.5].forEach((d,k)=>bell(P[k+1],d,.07,1.8));
 }
 
 /* Confetti: thin gold ribbons, small stars, ivory and wine flecks */
 function size(){const r=devicePixelRatio||1;cv.width=innerWidth*r;cv.height=innerHeight*r;cx.setTransform(r,0,0,r,0,0)}
 addEventListener('resize',size);size();
-function burst(){
+function burst(el){
   if(calm)return;
   const cs=getComputedStyle(document.documentElement);
   const cols=[cs.getPropertyValue('--gold'),cs.getPropertyValue('--wine'),cs.getPropertyValue('--pine'),'#e6cf8f','#fffaf0'].map(c=>c.trim());
-  const r=stage.getBoundingClientRect(),ox=innerWidth/2,oy=r.top+r.height*.38;
+  const r=(el||stage).getBoundingClientRect(),ox=r.left+r.width/2,oy=r.top+r.height*.4;
   for(let k=0;k<110;k++){
     const a=-Math.PI/2+(Math.random()-.5)*2.4,v=6+Math.random()*9;
     parts.push({x:ox,y:oy,vx:Math.cos(a)*v,vy:Math.sin(a)*v,w:3+Math.random()*5,h:8+Math.random()*10,rot:Math.random()*6,vr:(Math.random()-.5)*.35,
@@ -200,17 +246,34 @@ function pop(at=0){const c=A();if(!c||!on)return;const t=c.currentTime+at,s=c.cr
   s.buffer=nb;f.type='bandpass';f.frequency.setValueAtTime(2200,t);f.frequency.exponentialRampToValueAtTime(500,t+.2);f.Q.value=.8;
   a.gain.setValueAtTime(.16,t);a.gain.exponentialRampToValueAtTime(.0001,t+.22);s.connect(f).connect(a).connect(c.destination);s.start(t)}
 function tickSnd(){const c=A();if(!c||!on)return;pluck(1500+Math.random()*900,0,.022)}
-function sfx(len,t0,words,end){
-  const settle=.1+(8+len*2)*.045;
+function swoosh(at){pop(at);bell(392,at+.25,.04,.8)}
+function tuckSnd(){pop(0);pluck(660,.55,.05);bell(587.33,.62,.08,1);bell(880,.7,.07,1.2)}
+function sfx(len,t0,words,end,base){
+  const settle=base+.1+(8+len*2)*.045;
   [0,.07,.14,.21,.28].forEach((d,k)=>bell(P[k+2],settle+d-.1,.06,1.4)); /* name lands: rising sparkle */
   pop(settle-.1);
   for(let k=0;k<words;k+=2)pluck(P[(k*3+2)%8],t0+k*.06,.03); /* blessing words, soft plucks */
   bell(523.25,end+.5,.09,1.8);bell(783.99,end+.55,.07,1.8);bell(1046.5,end+.6,.06,2); /* seal: warm chord */
 }
 $('#snd').onclick=e=>{e.stopPropagation();on=!on;e.currentTarget.setAttribute('aria-pressed',on);e.currentTarget.textContent=on?'Sound on':'Sound off';if(on){bell(784,0,.08,.8)}};
-function next(){if(i<D.length-1){i++;render();scramble()}}
+async function next(){
+  if(busy||done)return;busy=1;const g=gen;
+  const card=slot.querySelector('.card');
+  if(card){
+    card.classList.remove('in');card.classList.add('tuck');tuckSnd();
+    await wait(650);if(g!==gen)return;
+    pouch.classList.remove('bounce');void pouch.offsetWidth;pouch.classList.add('bounce');
+    await wait(120);if(g!==gen)return;
+    tucked++;
+  }
+  if(card){
+    if(i>=D.length-1){done=1;updateUI();finale()}
+    else{updateUI();slot.innerHTML='<div class="idle rest">Tucked in safely ✦<small>Tap when you’re ready for the next card</small></div>'}
+  }else{i++;render()}
+  busy=0;
+}
 $('#next').onclick=next;stage.onclick=next;
-$('#reset').onclick=()=>{bell(784,0,.07,.7);bell(523.25,.12,.07,.9);i=-1;parts=[];render()};
+$('#reset').onclick=()=>{gen++;busy=0;done=0;tucked=0;i=-1;parts=[];bell(784,0,.07,.7);bell(523.25,.12,.07,.9);render()};
 addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&document.activeElement.tagName!=='BUTTON'){e.preventDefault();next()}});
 render();
 </script>
